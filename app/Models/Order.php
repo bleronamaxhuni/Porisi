@@ -19,6 +19,7 @@ class Order extends Model
         'subtotal',
         'delivery_fee',
         'total',
+        'notes',
     ];
 
     public function tenant(): BelongsTo
