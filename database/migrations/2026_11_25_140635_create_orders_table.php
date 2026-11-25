@@ -23,7 +23,7 @@ return new class extends Migration
             $table->decimal('total', 10, 2)->default(0);
             $table->text('notes')->nullable();
             $table->timestamps();
-        
+
             $table->unique(['tenant_id', 'order_number']);
         });
     }

@@ -4,12 +4,12 @@ namespace App\Actions\Fortify;
 
 use App\Concerns\PasswordValidationRules;
 use App\Concerns\ProfileValidationRules;
-use App\Models\User;
 use App\Models\Tenant;
-use Illuminate\Support\Facades\Validator;
-use Laravel\Fortify\Contracts\CreatesNewUsers;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Laravel\Fortify\Contracts\CreatesNewUsers;
 
 class CreateNewUser implements CreatesNewUsers
 {
@@ -37,7 +37,7 @@ class CreateNewUser implements CreatesNewUsers
 
             $tenant = Tenant::create([
                 'name' => $input['business_name'],
-                'slug' => Str::slug($input['business_name']) . '-' . Str::lower(Str::random(6)),
+                'slug' => Str::slug($input['business_name']).'-'.Str::lower(Str::random(6)),
             ]);
 
             $tenant->users()->attach($user->id, ['role' => 'owner']);
