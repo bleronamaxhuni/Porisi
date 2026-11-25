@@ -1,12 +1,12 @@
 import { Link } from '@inertiajs/react';
-import { 
-    LayoutDashboard, 
-    MessageSquare, 
-    ShoppingBag, 
-    Package, 
-    Users, 
-    Plug, 
-    Settings, 
+import {
+    LayoutDashboard,
+    MessageSquare,
+    ShoppingBag,
+    Package,
+    Users,
+    Plug,
+    Settings,
 } from 'lucide-react';
 
 import AppLogo from '@/components/app-logo';

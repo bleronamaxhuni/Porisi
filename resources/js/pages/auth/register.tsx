@@ -45,7 +45,9 @@ export default function Register({ passwordRules }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="business_name">Business name</Label>
+                                <Label htmlFor="business_name">
+                                    Business name
+                                </Label>
                                 <Input
                                     id="business_name"
                                     type="text"

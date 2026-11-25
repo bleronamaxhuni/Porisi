@@ -1,4 +1,3 @@
-
 import { Head } from '@inertiajs/react';
 import { dashboard } from '@/routes';
 
