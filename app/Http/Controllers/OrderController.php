@@ -44,8 +44,8 @@ class OrderController extends Controller
         DB::transaction(function () use ($tenant, $data) {
 
             $customer = $tenant->customers()
-            ->whereKey($data['customer_id'])
-            ->firstOrFail();
+                ->whereKey($data['customer_id'])
+                ->firstOrFail();
 
             /** @var array<int, array{product_id: int, quantity: int}> */
             $itemsData = $data['items'];
@@ -139,7 +139,6 @@ class OrderController extends Controller
             $customer = $tenant->customers()
                 ->whereKey($data['customer_id'])
                 ->firstOrFail();
-
 
             $oldQuantities = $order->items
                 ->groupBy('product_id')
