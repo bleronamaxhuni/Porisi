@@ -6,6 +6,7 @@ use App\AI\Prompts\BusinessAssistantPrompt;
 use App\AI\Tools\CheckStock;
 use App\AI\Tools\CreateCustomer;
 use App\AI\Tools\CreateOrder;
+use App\AI\Tools\SearchCustomers;
 use App\AI\Tools\SearchOrders;
 use App\AI\Tools\SearchProducts;
 use App\Models\Conversation;
@@ -250,6 +251,18 @@ class Agent
                 ],
                 'strict' => true,
             ],
+            [
+                'type' => 'function',
+                'name' => 'search_customers',
+                'description' => 'Retrieve the latest customers belonging to the current business, including their name, email, phone number, and registration date.',
+                'parameters' => [
+                    'type' => 'object',
+                    'properties' => (object) [],
+                    'required' => [],
+                    'additionalProperties' => false,
+                ],
+                'strict' => true,
+            ],
         ];
     }
 
@@ -269,6 +282,7 @@ class Agent
                     $arguments['search'],
                 ),
                 'search_orders' => app(SearchOrders::class)->execute($tenant),
+                'search_customers' => app(SearchCustomers::class)->execute($tenant),
                 'check_stock' => app(CheckStock::class)->execute(
                     $tenant,
                     $arguments['product_id'],
