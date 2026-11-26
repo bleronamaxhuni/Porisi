@@ -2,10 +2,11 @@
 
 namespace App\AI;
 
-use App\AI\Prompts\SalesAssistantPrompt;
+use App\AI\Prompts\BusinessAssistantPrompt;
 use App\AI\Tools\CheckStock;
 use App\AI\Tools\CreateCustomer;
 use App\AI\Tools\CreateOrder;
+use App\AI\Tools\SearchOrders;
 use App\AI\Tools\SearchProducts;
 use App\Models\Conversation;
 use App\Models\Tenant;
@@ -49,7 +50,7 @@ class Agent
         for ($attempt = 0; $attempt < 5; $attempt++) {
             $payload = [
                 'model' => config('services.openai.model'),
-                'instructions' => SalesAssistantPrompt::instructions(),
+                'instructions' => BusinessAssistantPrompt::instructions(),
                 'input' => $input,
                 'tools' => $this->tools(),
                 'tool_choice' => 'auto',
@@ -237,6 +238,18 @@ class Agent
                     'additionalProperties' => false,
                 ],
             ],
+            [
+                'type' => 'function',
+                'name' => 'search_orders',
+                'description' => 'Retrieve the latest orders belonging to the current business, including their status, total, customer name, and creation date.',
+                'parameters' => [
+                    'type' => 'object',
+                    'properties' => (object) [],
+                    'required' => [],
+                    'additionalProperties' => false,
+                ],
+                'strict' => true,
+            ],
         ];
     }
 
@@ -255,7 +268,7 @@ class Agent
                     $tenant,
                     $arguments['search'],
                 ),
-
+                'search_orders' => app(SearchOrders::class)->execute($tenant),
                 'check_stock' => app(CheckStock::class)->execute(
                     $tenant,
                     $arguments['product_id'],
