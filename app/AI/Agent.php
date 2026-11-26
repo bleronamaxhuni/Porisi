@@ -268,11 +268,17 @@ class Agent
             [
                 'type' => 'function',
                 'name' => 'get_business_insights',
-                'description' => 'Get business statistics including total orders, total order value, total customers, and order counts by status.',
+                'description' => 'Get business statistics for all time, today, this week, this month, or last month.',
                 'parameters' => [
                     'type' => 'object',
-                    'properties' => (object) [],
-                    'required' => [],
+                    'properties' => [
+                        'period' => [
+                            'type' => ['string', 'null'],
+                            'enum' => ['today', 'this_week', 'this_month', 'last_month', null],
+                            'description' => 'The time period for the statistics. Use null for all time.',
+                        ],
+                    ],
+                    'required' => ['period'],
                     'additionalProperties' => false,
                 ],
                 'strict' => true,
@@ -309,7 +315,10 @@ class Agent
                 ),
                 'search_orders' => app(SearchOrders::class)->execute($tenant),
                 'search_customers' => app(SearchCustomers::class)->execute($tenant),
-                'get_business_insights' => app(BusinessInsights::class)->execute($tenant),
+                'get_business_insights' => app(BusinessInsights::class)->execute(
+                    $tenant,
+                    $arguments['period'] ?? null,
+                ),
                 'search_low_stock_products' => app(LowStockProducts::class)->execute($tenant),
                 'check_stock' => app(CheckStock::class)->execute(
                     $tenant,
