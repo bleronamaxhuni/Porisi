@@ -31,7 +31,7 @@ class DashboardController extends Controller
             ->groupBy('status')
             ->toBase()
             ->pluck('count', 'status')
-            ->map(fn($count) => (int) $count)
+            ->map(fn ($count) => (int) $count)
             ->all();
 
         $recentOrders = $tenant->orders()
@@ -39,7 +39,7 @@ class DashboardController extends Controller
             ->latest()
             ->limit(5)
             ->get()
-            ->map(fn($order) => [
+            ->map(fn ($order) => [
                 'id' => $order->id,
                 'customer' => $order->customer?->name ?? 'Unknown',
                 'status' => $order->status,

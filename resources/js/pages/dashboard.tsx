@@ -1,4 +1,3 @@
-
 import { Head } from '@inertiajs/react';
 import { dashboard } from '@/routes';
 import {
@@ -59,9 +58,7 @@ const formatNumber = (value: number) =>
     }).format(value);
 
 const formatStatus = (status: string) =>
-    status.replaceAll('_', ' ').replace(/\b\w/g, (char) =>
-        char.toUpperCase(),
-    );
+    status.replaceAll('_', ' ').replace(/\b\w/g, (char) => char.toUpperCase());
 
 export default function Dashboard({
     tenant,
@@ -228,7 +225,8 @@ export default function Dashboard({
                                                 Order #{order.id}
                                             </p>
                                             <p className="text-sm text-muted-foreground">
-                                                {order.customer} · {order.created_at}
+                                                {order.customer} ·{' '}
+                                                {order.created_at}
                                             </p>
                                         </div>
 
