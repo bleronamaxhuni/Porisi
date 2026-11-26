@@ -6,6 +6,14 @@ use App\Models\Tenant;
 
 class CreateCustomer
 {
+    /**
+     * @return array{
+     *     customer_id: int,
+     *     name: string,
+     *     phone: string|null,
+     *     address: string|null
+     * }
+     */
     public function execute(
         Tenant $tenant,
         string $name,

@@ -6,6 +6,15 @@ use App\Models\Tenant;
 
 class SearchProducts
 {
+    /**
+     * @return array<int, array{
+     *     id: int,
+     *     name: string,
+     *     description: string|null,
+     *     price: float,
+     *     stock: int
+     * }>
+     */
     public function execute(Tenant $tenant, string $search): array
     {
         return $tenant->products()
@@ -21,6 +30,7 @@ class SearchProducts
                 'price' => $product->price,
                 'stock' => $product->stock,
             ])
+            ->values()
             ->all();
     }
 }

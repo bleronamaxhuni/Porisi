@@ -2,7 +2,6 @@
 
 namespace App\AI\Tools;
 
-use App\Models\Product;
 use App\Models\Tenant;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -10,6 +9,24 @@ use Illuminate\Validation\ValidationException;
 
 class CreateOrder
 {
+    /**
+     * @param  list<array{product_id: int, quantity: int}>  $items
+     * @return array{
+     *     order_id: int,
+     *     order_number: string,
+     *     customer: string,
+     *     subtotal: float,
+     *     delivery_fee: float,
+     *     total: float,
+     *     status: string,
+     *     items: list<array{
+     *         product_id: int,
+     *         quantity: int,
+     *         unit_price: float,
+     *         subtotal: float
+     *     }>
+     * }
+     */
     public function execute(
         Tenant $tenant,
         int $customerId,
@@ -55,12 +72,6 @@ class CreateOrder
                 $product = $tenant->products()
                     ->lockForUpdate()
                     ->findOrFail($productId);
-
-                if (! $product instanceof Product) {
-                    throw ValidationException::withMessages([
-                        'items' => 'Invalid product.',
-                    ]);
-                }
 
                 if ($product->stock < $quantity) {
                     throw ValidationException::withMessages([

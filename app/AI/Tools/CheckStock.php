@@ -8,6 +8,14 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class CheckStock
 {
+    /**
+     * @return array{
+     *     product_id: int,
+     *     product_name: string,
+     *     stock: int,
+     *     in_stock: bool
+     * }
+     */
     public function execute(Tenant $tenant, int $productId): array
     {
         $product = $tenant->products()

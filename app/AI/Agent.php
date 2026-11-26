@@ -79,6 +79,9 @@ class Agent
         throw new RuntimeException('Maximum tool call attempts exceeded.');
     }
 
+    /**
+     * @return list<array<string, mixed>>
+     */
     private function tools(): array
     {
         return [
@@ -188,6 +191,10 @@ class Agent
         ];
     }
 
+    /**
+     * @param  array<string, mixed>  $arguments
+     * @return array<mixed>
+     */
     private function executeTool(
         Tenant $tenant,
         string $name,
@@ -233,6 +240,9 @@ class Agent
         }
     }
 
+    /**
+     * @param  array<mixed>  $output
+     */
     private function extractText(array $output): string
     {
         foreach ($output as $item) {
