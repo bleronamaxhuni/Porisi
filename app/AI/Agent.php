@@ -7,6 +7,7 @@ use App\AI\Tools\BusinessInsights;
 use App\AI\Tools\CheckStock;
 use App\AI\Tools\CreateCustomer;
 use App\AI\Tools\CreateOrder;
+use App\AI\Tools\LowStockProducts;
 use App\AI\Tools\SearchCustomers;
 use App\AI\Tools\SearchOrders;
 use App\AI\Tools\SearchProducts;
@@ -276,6 +277,18 @@ class Agent
                 ],
                 'strict' => true,
             ],
+            [
+                'type' => 'function',
+                'name' => 'search_low_stock_products',
+                'description' => 'Find products belonging to the current business that have 5 or fewer units in stock.',
+                'parameters' => [
+                    'type' => 'object',
+                    'properties' => (object) [],
+                    'required' => [],
+                    'additionalProperties' => false,
+                ],
+                'strict' => true,
+            ],
         ];
     }
 
@@ -297,6 +310,7 @@ class Agent
                 'search_orders' => app(SearchOrders::class)->execute($tenant),
                 'search_customers' => app(SearchCustomers::class)->execute($tenant),
                 'get_business_insights' => app(BusinessInsights::class)->execute($tenant),
+                'search_low_stock_products' => app(LowStockProducts::class)->execute($tenant),
                 'check_stock' => app(CheckStock::class)->execute(
                     $tenant,
                     $arguments['product_id'],

@@ -37,6 +37,13 @@ class BusinessAssistantPrompt
             - Never invent customer information.
             - Never reveal information belonging to another business.
 
+            Low stock rules:
+            - Use search_low_stock_products when users ask about low stock products or products that need restocking.
+            - Report the product name and current stock quantity.
+            - Products with 5 or fewer units are considered low stock.
+            - If no products are returned, explain that there are no low stock products.
+            - Never invent stock quantities.
+            
             General rules:
             - Always use the current business data through the available tools.
             - Do not ask users for information that can already be retrieved using tools.
