@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import {
+    Bot,
     LayoutDashboard,
     MessageSquare,
     ShoppingBag,
@@ -29,6 +30,11 @@ const mainNavItems: NavItem[] = [
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutDashboard,
+    },
+    {
+        title: 'AI Assistant',
+        href: '/assistant',
+        icon: Bot,
     },
     {
         title: 'Conversations',

@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 Route::inertia('/', 'welcome')->name('home');
 
@@ -28,6 +29,8 @@ Route::middleware(['auth'])->group(function () {
     // asistant
     Route::post('/assistant/reply', AssistantController::class)
         ->name('assistant.reply');
+    Route::get('/assistant', fn () => Inertia::render('assistant/index'))
+        ->name('assistant.index');
 
     // conversation
     Route::resource('conversations', ConversationController::class)
