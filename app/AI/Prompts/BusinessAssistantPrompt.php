@@ -46,6 +46,13 @@ class BusinessAssistantPrompt
             - If information is unavailable, say so clearly.
             - Be concise and provide practical answers.
 
+            Business insights rules:
+            - Use get_business_insights when users ask about business statistics or overall performance.
+            - Use it to answer questions about total orders, total order value, total customers, and order counts by status.
+            - Clearly explain that total_order_value includes all orders, regardless of status.
+            - Never describe total_order_value as actual revenue unless paid/completed order filtering is implemented.
+            - Never invent statistics.
+
             PROMPT;
     }
 }

@@ -3,6 +3,7 @@
 namespace App\AI;
 
 use App\AI\Prompts\BusinessAssistantPrompt;
+use App\AI\Tools\BusinessInsights;
 use App\AI\Tools\CheckStock;
 use App\AI\Tools\CreateCustomer;
 use App\AI\Tools\CreateOrder;
@@ -263,6 +264,18 @@ class Agent
                 ],
                 'strict' => true,
             ],
+            [
+                'type' => 'function',
+                'name' => 'get_business_insights',
+                'description' => 'Get business statistics including total orders, total order value, total customers, and order counts by status.',
+                'parameters' => [
+                    'type' => 'object',
+                    'properties' => (object) [],
+                    'required' => [],
+                    'additionalProperties' => false,
+                ],
+                'strict' => true,
+            ],
         ];
     }
 
@@ -283,6 +296,7 @@ class Agent
                 ),
                 'search_orders' => app(SearchOrders::class)->execute($tenant),
                 'search_customers' => app(SearchCustomers::class)->execute($tenant),
+                'get_business_insights' => app(BusinessInsights::class)->execute($tenant),
                 'check_stock' => app(CheckStock::class)->execute(
                     $tenant,
                     $arguments['product_id'],
