@@ -7,6 +7,7 @@ use App\AI\Tools\CheckStock;
 use App\AI\Tools\CreateCustomer;
 use App\AI\Tools\CreateOrder;
 use App\AI\Tools\SearchProducts;
+use App\Models\Conversation;
 use App\Models\Tenant;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Http;
@@ -16,21 +17,52 @@ use Throwable;
 
 class Agent
 {
-    public function reply(Tenant $tenant, string $message): string
-    {
-        $input = $message;
+    public function reply(
+        Tenant $tenant,
+        Conversation $conversation,
+        string $message,
+    ): string {
+        if ($conversation->tenant_id !== $tenant->id) {
+            throw new RuntimeException('Conversation does not belong to this tenant.');
+        }
+
+        $conversation->messages()->create([
+            'role' => 'user',
+            'content' => $message,
+        ]);
+
+        $conversation->update([
+            'last_message_at' => now(),
+        ]);
+
+        $input = $conversation->messages()
+            ->orderBy('id')
+            ->get(['role', 'content'])
+            ->map(fn ($message) => [
+                'role' => $message->role,
+                'content' => $message->content,
+            ])
+            ->all();
+
+        $previousResponseId = null;
 
         for ($attempt = 0; $attempt < 5; $attempt++) {
+            $payload = [
+                'model' => config('services.openai.model'),
+                'instructions' => SalesAssistantPrompt::instructions(),
+                'input' => $input,
+                'tools' => $this->tools(),
+                'tool_choice' => 'auto',
+                'parallel_tool_calls' => false,
+            ];
+
+            if ($previousResponseId !== null) {
+                $payload['previous_response_id'] = $previousResponseId;
+            }
+
             $response = Http::withToken(config('services.openai.api_key'))
                 ->timeout(30)
-                ->post('https://api.openai.com/v1/responses', [
-                    'model' => config('services.openai.model'),
-                    'instructions' => SalesAssistantPrompt::instructions(),
-                    'input' => $input,
-                    'tools' => $this->tools(),
-                    'tool_choice' => 'auto',
-                    'parallel_tool_calls' => false,
-                ]);
+                ->post('https://api.openai.com/v1/responses', $payload);
 
             $response->throw();
 
@@ -40,14 +72,25 @@ class Agent
                 throw new RuntimeException('Invalid OpenAI response.');
             }
 
-            $toolCalls = array_filter(
+            $toolCalls = array_values(array_filter(
                 $output,
                 fn ($item) => is_array($item)
                     && ($item['type'] ?? null) === 'function_call',
-            );
+            ));
 
             if ($toolCalls === []) {
-                return $this->extractText($output);
+                $reply = $this->extractText($output);
+
+                $conversation->messages()->create([
+                    'role' => 'assistant',
+                    'content' => $reply,
+                ]);
+
+                $conversation->update([
+                    'last_message_at' => now(),
+                ]);
+
+                return $reply;
             }
 
             $toolOutputs = [];
@@ -73,7 +116,13 @@ class Agent
                 ];
             }
 
-            $input = array_merge($output, $toolOutputs);
+            $previousResponseId = $response->json('id');
+
+            if (! is_string($previousResponseId)) {
+                throw new RuntimeException('Invalid OpenAI response ID.');
+            }
+
+            $input = $toolOutputs;
         }
 
         throw new RuntimeException('Maximum tool call attempts exceeded.');

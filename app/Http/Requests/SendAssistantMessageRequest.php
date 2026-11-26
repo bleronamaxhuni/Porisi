@@ -24,6 +24,7 @@ class SendAssistantMessageRequest extends FormRequest
     {
         return [
             'message' => ['required', 'string', 'max:5000'],
+            'conversation_id' => ['nullable', 'integer'],
         ];
     }
 }

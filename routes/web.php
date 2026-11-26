@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AssistantController;
+use App\Http\Controllers\ConversationController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrderController;
@@ -27,6 +28,10 @@ Route::middleware(['auth'])->group(function () {
     // asistant
     Route::post('/assistant/reply', AssistantController::class)
         ->name('assistant.reply');
+
+    // conversation
+    Route::resource('conversations', ConversationController::class)
+        ->only(['index', 'show']);
 });
 
 require __DIR__.'/settings.php';
