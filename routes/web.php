@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrderController;
@@ -22,6 +23,10 @@ Route::middleware(['auth'])->group(function () {
     // orders
     Route::resource('orders', OrderController::class)
         ->only(['index', 'store', 'update', 'destroy']);
+
+    // asistant
+    Route::post('/assistant/reply', AssistantController::class)
+        ->name('assistant.reply');
 });
 
 require __DIR__.'/settings.php';
