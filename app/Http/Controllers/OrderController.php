@@ -116,7 +116,9 @@ class OrderController extends Controller
                     'subtotal' => $itemSubtotal,
                 ]);
 
-                $product->decrement('stock', $item['quantity']);
+                if ($order->status !== 'cancelled') {
+                    $product->decrement('stock', $item['quantity']);
+                }
             }
         });
 
@@ -135,6 +137,11 @@ class OrderController extends Controller
                 ->with('items')
                 ->lockForUpdate()
                 ->findOrFail($order->id);
+
+            $newStatus = $data['status'] ?? $order->status;
+
+            $wasCancelled = $order->status === 'cancelled';
+            $willBeCancelled = $newStatus === 'cancelled';
 
             $customer = $tenant->customers()
                 ->whereKey($data['customer_id'])
@@ -178,16 +185,19 @@ class OrderController extends Controller
                 $oldQuantity = $oldQuantities->get($productId, 0);
                 $newQuantity = $newQuantities->get($productId, 0);
 
-                $availableStock = $product->stock + $oldQuantity;
+                $availableStock = $product->stock
+                    + ($wasCancelled ? 0 : $oldQuantity);
 
-                if ($availableStock < $newQuantity) {
+                $requiredStock = $willBeCancelled ? 0 : $newQuantity;
+
+                if ($availableStock < $requiredStock) {
                     throw ValidationException::withMessages([
                         'items' => "Insufficient stock for {$product->name}.",
                     ]);
                 }
 
                 $product->update([
-                    'stock' => $availableStock - $newQuantity,
+                    'stock' => $availableStock - $requiredStock,
                 ]);
             }
 
@@ -206,7 +216,7 @@ class OrderController extends Controller
 
             $order->update([
                 'customer_id' => $customer->id,
-                'status' => $data['status'] ?? $order->status,
+                'status' => $newStatus,
                 'subtotal' => $subtotal,
                 'delivery_fee' => $deliveryFee,
                 'total' => round($subtotal + $deliveryFee, 2),
@@ -260,11 +270,13 @@ class OrderController extends Controller
                 ->get()
                 ->keyBy('id');
 
-            foreach ($order->items as $item) {
-                $product = $products->get($item->product_id);
+            if ($order->status !== 'cancelled') {
+                foreach ($order->items as $item) {
+                    $product = $products->get($item->product_id);
 
-                if ($product) {
-                    $product->increment('stock', $item->quantity);
+                    if ($product) {
+                        $product->increment('stock', $item->quantity);
+                    }
                 }
             }
 

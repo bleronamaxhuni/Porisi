@@ -41,7 +41,7 @@ class DashboardController extends Controller
             ->get()
             ->map(fn ($order) => [
                 'id' => $order->id,
-                'customer' => $order->customer?->name ?? 'Unknown',
+                'customer' => $order->customer->name ?? 'Unknown',
                 'status' => $order->status,
                 'total' => (float) $order->total,
                 'created_at' => $order->created_at->format('d M Y'),
