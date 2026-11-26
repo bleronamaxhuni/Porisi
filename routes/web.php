@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
@@ -17,6 +18,10 @@ Route::middleware(['auth'])->group(function () {
     // customers
     Route::resource('customers', CustomerController::class)
         ->only(['index', 'store', 'update', 'destroy']);
+
+    // orders
+    Route::resource('orders', OrderController::class)
+    ->only(['index', 'store', 'update', 'destroy']);
 });
 
 require __DIR__ . '/settings.php';
