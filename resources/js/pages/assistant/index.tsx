@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Bot, Plus, Send, User } from 'lucide-react';
 
 interface Message {
@@ -18,6 +18,11 @@ export default function AssistantIndex() {
     const [input, setInput] = useState('');
     const [isSending, setIsSending] = useState(false);
     const [error, setError] = useState('');
+    const messagesEndRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, [messages, isSending]);
 
     async function sendMessage(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -115,22 +120,20 @@ export default function AssistantIndex() {
                     messages.map((message, index) => (
                         <div
                             key={index}
-                            className={`flex gap-3 ${
-                                message.role === 'user'
-                                    ? 'justify-end'
-                                    : 'justify-start'
-                            }`}
+                            className={`flex gap-3 ${message.role === 'user'
+                                ? 'justify-end'
+                                : 'justify-start'
+                                }`}
                         >
                             {message.role === 'assistant' && (
                                 <Bot className="mt-1 size-5 shrink-0" />
                             )}
 
                             <div
-                                className={`max-w-[80%] rounded-xl px-4 py-3 ${
-                                    message.role === 'user'
-                                        ? 'bg-primary text-primary-foreground'
-                                        : 'bg-muted'
-                                }`}
+                                className={`max-w-[80%] rounded-xl px-4 py-3 ${message.role === 'user'
+                                    ? 'bg-primary text-primary-foreground'
+                                    : 'bg-muted'
+                                    }`}
                             >
                                 <p className="text-sm whitespace-pre-wrap">
                                     {message.content}
@@ -145,6 +148,20 @@ export default function AssistantIndex() {
                 )}
 
                 {isSending && (
+                    <div className="flex items-center gap-3">
+                        <Bot className="mt-1 size-5 shrink-0" />
+
+                        <div className="rounded-xl bg-muted px-4 py-3">
+                            <p className="text-sm text-muted-foreground">
+                                AI is thinking...
+                            </p>
+                        </div>
+                    </div>
+                )}
+                
+                <div ref={messagesEndRef} />
+
+                {isSending && (
                     <p className="text-sm text-muted-foreground">
                         Assistant is typing...
                     </p>
@@ -157,6 +174,12 @@ export default function AssistantIndex() {
                 <input
                     value={input}
                     onChange={(event) => setInput(event.target.value)}
+                    onKeyDown={(event) => {
+                        if (event.key === 'Enter' && !event.shiftKey) {
+                            event.preventDefault();
+                            event.currentTarget.form?.requestSubmit();
+                        }
+                    }}
                     placeholder="Ask your assistant..."
                     disabled={isSending}
                     className="min-w-0 flex-1 rounded-md border bg-background px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ring"
