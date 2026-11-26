@@ -1,6 +1,5 @@
+
 import { Head, Link } from '@inertiajs/react';
-import AppLayout from '@/layouts/app-layout';
-import { type BreadcrumbItem } from '@/types';
 import { ArrowLeft, MessageSquare } from 'lucide-react';
 
 interface Message {
@@ -27,19 +26,8 @@ interface Props {
 }
 
 export default function ConversationShow({ conversation }: Props) {
-    const breadcrumbs: BreadcrumbItem[] = [
-        {
-            title: 'Conversations',
-            href: '/conversations',
-        },
-        {
-            title: `Conversation #${conversation.id}`,
-            href: `/conversations/${conversation.id}`,
-        },
-    ];
-
     return (
-        <AppLayout breadcrumbs={breadcrumbs}>
+        <>
             <Head title={`Conversation #${conversation.id}`} />
 
             <div className="flex h-full flex-1 flex-col gap-6 p-6">
@@ -76,18 +64,16 @@ export default function ConversationShow({ conversation }: Props) {
                         conversation.messages.map((message) => (
                             <div
                                 key={message.id}
-                                className={`flex ${
-                                    message.role === 'user'
+                                className={`flex ${message.role === 'user'
                                         ? 'justify-end'
                                         : 'justify-start'
-                                }`}
+                                    }`}
                             >
                                 <div
-                                    className={`max-w-[80%] rounded-xl px-4 py-3 ${
-                                        message.role === 'user'
+                                    className={`max-w-[80%] rounded-xl px-4 py-3 ${message.role === 'user'
                                             ? 'bg-primary text-primary-foreground'
                                             : 'bg-muted'
-                                    }`}
+                                        }`}
                                 >
                                     <p className="mb-1 text-xs font-medium capitalize opacity-70">
                                         {message.role}
@@ -108,6 +94,6 @@ export default function ConversationShow({ conversation }: Props) {
                     )}
                 </div>
             </div>
-        </AppLayout>
+        </>
     );
 }

@@ -1,6 +1,5 @@
+
 import { Head, Link } from '@inertiajs/react';
-import AppLayout from '@/layouts/app-layout';
-import { type BreadcrumbItem } from '@/types';
 import { MessageSquare } from 'lucide-react';
 
 interface Conversation {
@@ -27,16 +26,9 @@ interface Props {
     };
 }
 
-const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Conversations',
-        href: '/conversations',
-    },
-];
-
 export default function ConversationsIndex({ conversations }: Props) {
     return (
-        <AppLayout breadcrumbs={breadcrumbs}>
+        <>
             <Head title="Conversations" />
 
             <div className="flex h-full flex-1 flex-col gap-6 p-6">
@@ -87,8 +79,8 @@ export default function ConversationsIndex({ conversations }: Props) {
                                         <span className="text-sm text-muted-foreground">
                                             {conversation.last_message_at
                                                 ? new Date(
-                                                      conversation.last_message_at,
-                                                  ).toLocaleDateString()
+                                                    conversation.last_message_at,
+                                                ).toLocaleDateString()
                                                 : '—'}
                                         </span>
                                     </div>
@@ -103,16 +95,15 @@ export default function ConversationsIndex({ conversations }: Props) {
                         <Link
                             key={index}
                             href={link.url ?? '#'}
-                            className={`rounded-md border px-3 py-2 text-sm ${
-                                link.active
+                            className={`rounded-md border px-3 py-2 text-sm ${link.active
                                     ? 'bg-primary text-primary-foreground'
                                     : 'hover:bg-muted'
-                            } ${!link.url ? 'pointer-events-none opacity-50' : ''}`}
+                                } ${!link.url ? 'pointer-events-none opacity-50' : ''}`}
                             dangerouslySetInnerHTML={{ __html: link.label }}
                         />
                     ))}
                 </div>
             </div>
-        </AppLayout>
+        </>
     );
 }
