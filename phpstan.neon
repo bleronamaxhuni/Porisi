@@ -11,3 +11,9 @@ parameters:
         - routes/
 
     level: 7
+
+    bootstrapFiles:
+        - vendor/laravel/framework/src/Illuminate/Foundation/helpers.php
+
+    checkModelProperties: true
+    checkModelAppends: true

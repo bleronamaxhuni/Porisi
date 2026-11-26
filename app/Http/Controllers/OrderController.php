@@ -8,9 +8,9 @@ use App\Models\Order;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Inertia\Response;
-use Illuminate\Support\Str;
 
 class OrderController extends Controller
 {
@@ -42,10 +42,15 @@ class OrderController extends Controller
         $data = $request->validated();
 
         DB::transaction(function () use ($tenant, $data) {
-            $customer = $tenant->customers()
-                ->findOrFail($data['customer_id']);
 
-            $items = collect($data['items']);
+            $customer = $tenant->customers()
+            ->whereKey($data['customer_id'])
+            ->firstOrFail();
+
+            /** @var array<int, array{product_id: int, quantity: int}> */
+            $itemsData = $data['items'];
+
+            $items = collect($itemsData);
 
             $productIds = $items->pluck('product_id')
                 ->unique()
@@ -132,13 +137,18 @@ class OrderController extends Controller
                 ->findOrFail($order->id);
 
             $customer = $tenant->customers()
-                ->findOrFail($data['customer_id']);
+                ->whereKey($data['customer_id'])
+                ->firstOrFail();
+
 
             $oldQuantities = $order->items
                 ->groupBy('product_id')
                 ->map(fn ($items) => $items->sum('quantity'));
 
-            $items = collect($data['items']);
+            /** @var array<int, array{product_id: int, quantity: int}> $itemsData */
+            $itemsData = $data['items'];
+
+            $items = collect($itemsData);
 
             $newQuantities = $items
                 ->groupBy('product_id')

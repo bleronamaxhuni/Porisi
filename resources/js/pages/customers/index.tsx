@@ -360,9 +360,9 @@ export default function Index({ customers }: Props) {
                             </DialogDescription>
                         </DialogHeader>
 
-                        {errors.customer && (
+                        {(errors as Record<string, string>).customer && (
                             <p className="text-sm text-destructive">
-                                {errors.customer}
+                                {(errors as Record<string, string>).customer}
                             </p>
                         )}
 
