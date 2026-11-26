@@ -1,4 +1,3 @@
-
 import { Head, Link } from '@inertiajs/react';
 import { MessageSquare } from 'lucide-react';
 
@@ -79,8 +78,8 @@ export default function ConversationsIndex({ conversations }: Props) {
                                         <span className="text-sm text-muted-foreground">
                                             {conversation.last_message_at
                                                 ? new Date(
-                                                    conversation.last_message_at,
-                                                ).toLocaleDateString()
+                                                      conversation.last_message_at,
+                                                  ).toLocaleDateString()
                                                 : '—'}
                                         </span>
                                     </div>
@@ -95,10 +94,11 @@ export default function ConversationsIndex({ conversations }: Props) {
                         <Link
                             key={index}
                             href={link.url ?? '#'}
-                            className={`rounded-md border px-3 py-2 text-sm ${link.active
+                            className={`rounded-md border px-3 py-2 text-sm ${
+                                link.active
                                     ? 'bg-primary text-primary-foreground'
                                     : 'hover:bg-muted'
-                                } ${!link.url ? 'pointer-events-none opacity-50' : ''}`}
+                            } ${!link.url ? 'pointer-events-none opacity-50' : ''}`}
                             dangerouslySetInnerHTML={{ __html: link.label }}
                         />
                     ))}
