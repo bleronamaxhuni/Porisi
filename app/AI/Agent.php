@@ -137,7 +137,7 @@ class Agent
             [
                 'type' => 'function',
                 'name' => 'search_products',
-                'description' => 'Search for products by name or description.',
+                'description' => 'Search the current tenant products. If the user asks to show or list their products without specifying a name or category, call this function with an empty search string to retrieve all products. Never ask the user for product names when they request all products.',
                 'strict' => true,
                 'parameters' => [
                     'type' => 'object',

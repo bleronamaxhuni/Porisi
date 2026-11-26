@@ -115,25 +115,43 @@ export default function AssistantIndex() {
                         <p className="text-sm text-muted-foreground">
                             Ask me about your products, customers or orders.
                         </p>
+                        <div className="mt-4 flex flex-wrap justify-center gap-2">
+                            {[
+                                'Show me my products',
+                                'List my latest orders',
+                                'Show my customers',
+                            ].map((prompt) => (
+                                <button
+                                    key={prompt}
+                                    type="button"
+                                    onClick={() => setInput(prompt)}
+                                    className="rounded-full border px-4 py-2 text-sm transition-colors hover:bg-muted"
+                                >
+                                    {prompt}
+                                </button>
+                            ))}
+                        </div>
                     </div>
                 ) : (
                     messages.map((message, index) => (
                         <div
                             key={index}
-                            className={`flex gap-3 ${message.role === 'user'
-                                ? 'justify-end'
-                                : 'justify-start'
-                                }`}
+                            className={`flex gap-3 ${
+                                message.role === 'user'
+                                    ? 'justify-end'
+                                    : 'justify-start'
+                            }`}
                         >
                             {message.role === 'assistant' && (
                                 <Bot className="mt-1 size-5 shrink-0" />
                             )}
 
                             <div
-                                className={`max-w-[80%] rounded-xl px-4 py-3 ${message.role === 'user'
-                                    ? 'bg-primary text-primary-foreground'
-                                    : 'bg-muted'
-                                    }`}
+                                className={`max-w-[80%] rounded-xl px-4 py-3 ${
+                                    message.role === 'user'
+                                        ? 'bg-primary text-primary-foreground'
+                                        : 'bg-muted'
+                                }`}
                             >
                                 <p className="text-sm whitespace-pre-wrap">
                                     {message.content}
@@ -158,7 +176,7 @@ export default function AssistantIndex() {
                         </div>
                     </div>
                 )}
-                
+
                 <div ref={messagesEndRef} />
 
                 {isSending && (

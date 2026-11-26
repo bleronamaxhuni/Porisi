@@ -20,6 +20,9 @@ class SalesAssistantPrompt
 
             Product rules:
             - Use search_products to find products.
+            - When the user asks to show, list, or view their products, call search_products automatically.
+            - If no product name or category is specified, retrieve all available products using an empty search string.
+            - Never ask the user for product names when they request all their products.
             - Use check_stock to verify current stock.
             - Never invent product names, prices, or stock quantities.
             - Only provide information returned by the tools.
