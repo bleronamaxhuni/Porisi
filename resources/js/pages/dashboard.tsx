@@ -113,7 +113,7 @@ export default function Dashboard({
             <div className="rise-in flex h-full flex-1 flex-col gap-6 p-5 md:p-7">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                        <p className="mb-1 text-xs font-semibold tracking-[0.16em] text-primary uppercase">
                             Command center
                         </p>
                         <h1 className="text-3xl font-semibold tracking-tight">
@@ -147,7 +147,9 @@ export default function Dashboard({
                                 className="group rounded-2xl border border-border/80 bg-card p-5 shadow-[0_10px_35px_oklch(0.22_0.025_250_/_0.04)] hover:-translate-y-1 hover:border-primary/20 hover:shadow-[0_18px_40px_oklch(0.22_0.025_250_/_0.08)]"
                             >
                                 <div className="flex items-start justify-between">
-                                    <div className={`rounded-xl p-2.5 ${card.accent}`}>
+                                    <div
+                                        className={`rounded-xl p-2.5 ${card.accent}`}
+                                    >
                                         <Icon className="size-5" />
                                     </div>
                                     <ArrowUpRight className="size-4 text-muted-foreground/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
@@ -167,7 +169,9 @@ export default function Dashboard({
                     <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_10px_35px_oklch(0.22_0.025_250_/_0.04)] md:p-6">
                         <div className="flex items-center justify-between">
                             <div>
-                                <h2 className="font-semibold">Order activity</h2>
+                                <h2 className="font-semibold">
+                                    Order activity
+                                </h2>
                                 <p className="mt-1 text-sm text-muted-foreground">
                                     Monthly orders
                                 </p>
@@ -214,7 +218,10 @@ export default function Dashboard({
                                     ([status, count], index) => {
                                         const total = Object.values(
                                             ordersByStatus,
-                                        ).reduce((sum, value) => sum + value, 0);
+                                        ).reduce(
+                                            (sum, value) => sum + value,
+                                            0,
+                                        );
                                         const percentage =
                                             total > 0
                                                 ? (count / total) * 100
@@ -229,13 +236,19 @@ export default function Dashboard({
                                         return (
                                             <div key={status}>
                                                 <div className="mb-2 flex items-center justify-between text-sm">
-                                                    <span>{formatStatus(status)}</span>
-                                                    <span className="font-semibold">{count}</span>
+                                                    <span>
+                                                        {formatStatus(status)}
+                                                    </span>
+                                                    <span className="font-semibold">
+                                                        {count}
+                                                    </span>
                                                 </div>
                                                 <div className="h-2 overflow-hidden rounded-full bg-muted">
                                                     <div
                                                         className={`h-full rounded-full ${colors[index % colors.length]}`}
-                                                        style={{ width: `${percentage}%` }}
+                                                        style={{
+                                                            width: `${percentage}%`,
+                                                        }}
                                                     />
                                                 </div>
                                             </div>

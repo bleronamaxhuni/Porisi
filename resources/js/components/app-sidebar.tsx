@@ -71,7 +71,7 @@ const mainNavItems: NavItem[] = [
 export function AppSidebar() {
     return (
         <Sidebar collapsible="icon" variant="inset">
-            <SidebarHeader className="border-b border-sidebar-border/70 px-3 pb-3 pt-4">
+            <SidebarHeader className="border-b border-sidebar-border/70 px-3 pt-4 pb-3">
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>

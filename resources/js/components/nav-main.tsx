@@ -14,7 +14,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
 
     return (
         <SidebarGroup className="px-2 py-2">
-            <SidebarGroupLabel className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-sidebar-foreground/45">
+            <SidebarGroupLabel className="mb-2 px-3 text-[10px] font-semibold tracking-[0.18em] text-sidebar-foreground/45 uppercase">
                 Workspace
             </SidebarGroupLabel>
             <SidebarMenu>

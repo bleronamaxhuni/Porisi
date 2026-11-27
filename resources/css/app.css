@@ -140,8 +140,16 @@
     body {
         @apply bg-background text-foreground;
         background-image:
-            radial-gradient(circle at 85% 10%, oklch(0.94 0.04 70 / 0.5), transparent 24rem),
-            radial-gradient(circle at 15% 90%, oklch(0.94 0.03 210 / 0.35), transparent 28rem);
+            radial-gradient(
+                circle at 85% 10%,
+                oklch(0.94 0.04 70 / 0.5),
+                transparent 24rem
+            ),
+            radial-gradient(
+                circle at 15% 90%,
+                oklch(0.94 0.03 210 / 0.35),
+                transparent 28rem
+            );
     }
 
     button,

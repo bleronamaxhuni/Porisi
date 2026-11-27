@@ -89,10 +89,12 @@ export default function AssistantIndex() {
 
             <div className="flex items-center justify-between">
                 <div>
-                    <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                    <p className="mb-1 text-xs font-semibold tracking-[0.16em] text-primary uppercase">
                         Copilot
                     </p>
-                    <h1 className="text-3xl font-semibold tracking-tight">AI Assistant</h1>
+                    <h1 className="text-3xl font-semibold tracking-tight">
+                        AI Assistant
+                    </h1>
                     <p className="text-sm text-muted-foreground">
                         Turn customer and sales questions into clear actions.
                     </p>
@@ -131,7 +133,7 @@ export default function AssistantIndex() {
                                     key={prompt}
                                     type="button"
                                     onClick={() => setInput(prompt)}
-                                    className="rounded-xl border border-border/80 bg-background px-4 py-3 text-sm text-left shadow-sm hover:-translate-y-0.5 hover:border-primary/25 hover:bg-orange-50/60"
+                                    className="rounded-xl border border-border/80 bg-background px-4 py-3 text-left text-sm shadow-sm hover:-translate-y-0.5 hover:border-primary/25 hover:bg-orange-50/60"
                                 >
                                     {prompt}
                                 </button>
