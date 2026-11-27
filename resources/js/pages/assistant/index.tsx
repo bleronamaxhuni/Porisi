@@ -84,38 +84,44 @@ export default function AssistantIndex() {
     }
 
     return (
-        <div className="flex h-full flex-1 flex-col gap-6 p-6">
+        <div className="rise-in flex h-full flex-1 flex-col gap-5 p-5 md:p-7">
             <Head title="AI Assistant" />
 
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-2xl font-semibold">AI Assistant</h1>
+                    <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                        Copilot
+                    </p>
+                    <h1 className="text-3xl font-semibold tracking-tight">AI Assistant</h1>
                     <p className="text-sm text-muted-foreground">
-                        Your AI-powered sales assistant.
+                        Turn customer and sales questions into clear actions.
                     </p>
                 </div>
 
                 <button
                     type="button"
                     onClick={startNewConversation}
-                    className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm hover:bg-muted"
+                    className="inline-flex items-center gap-2 rounded-xl border border-border/80 bg-card px-3 py-2.5 text-sm shadow-sm hover:-translate-y-0.5 hover:border-primary/20 hover:bg-white"
                 >
                     <Plus className="size-4" />
                     New conversation
                 </button>
             </div>
 
-            <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto rounded-xl border p-6">
+            <div className="relative flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto rounded-2xl border border-border/80 bg-card p-5 shadow-[0_12px_40px_oklch(0.22_0.025_250_/_0.05)] md:p-7">
                 {messages.length === 0 ? (
                     <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-                        <Bot className="size-12 text-muted-foreground" />
-                        <h2 className="font-medium">
+                        <div className="relative rounded-2xl bg-primary p-4 text-primary-foreground shadow-[0_14px_34px_oklch(0.52_0.16_38_/_0.24)]">
+                            <span className="absolute inset-1 rounded-xl border border-white/20" />
+                            <Bot className="size-7" />
+                        </div>
+                        <h2 className="mt-2 text-lg font-semibold">
                             How can I help you today?
                         </h2>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="max-w-md text-sm text-muted-foreground">
                             Ask me about your products, customers or orders.
                         </p>
-                        <div className="mt-4 flex flex-wrap justify-center gap-2">
+                        <div className="mt-5 grid w-full max-w-xl gap-2 sm:grid-cols-3">
                             {[
                                 'Show me my products',
                                 'List my latest orders',
@@ -125,7 +131,7 @@ export default function AssistantIndex() {
                                     key={prompt}
                                     type="button"
                                     onClick={() => setInput(prompt)}
-                                    className="rounded-full border px-4 py-2 text-sm transition-colors hover:bg-muted"
+                                    className="rounded-xl border border-border/80 bg-background px-4 py-3 text-sm text-left shadow-sm hover:-translate-y-0.5 hover:border-primary/25 hover:bg-orange-50/60"
                                 >
                                     {prompt}
                                 </button>
@@ -143,14 +149,16 @@ export default function AssistantIndex() {
                             }`}
                         >
                             {message.role === 'assistant' && (
-                                <Bot className="mt-1 size-5 shrink-0" />
+                                <div className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                                    <Bot className="size-4" />
+                                </div>
                             )}
 
                             <div
-                                className={`max-w-[80%] rounded-xl px-4 py-3 ${
+                                className={`max-w-[80%] rounded-2xl px-4 py-3 ${
                                     message.role === 'user'
-                                        ? 'bg-primary text-primary-foreground'
-                                        : 'bg-muted'
+                                        ? 'rounded-br-md bg-primary text-primary-foreground shadow-[0_8px_24px_oklch(0.52_0.16_38_/_0.14)]'
+                                        : 'rounded-bl-md bg-muted'
                                 }`}
                             >
                                 <p className="text-sm whitespace-pre-wrap">
@@ -167,28 +175,27 @@ export default function AssistantIndex() {
 
                 {isSending && (
                     <div className="flex items-center gap-3">
-                        <Bot className="mt-1 size-5 shrink-0" />
+                        <div className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                            <Bot className="size-4" />
+                        </div>
 
-                        <div className="rounded-xl bg-muted px-4 py-3">
-                            <p className="text-sm text-muted-foreground">
-                                AI is thinking...
-                            </p>
+                        <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md bg-muted px-4 py-3">
+                            <span className="pulse-soft size-1.5 rounded-full bg-primary" />
+                            <span className="pulse-soft size-1.5 rounded-full bg-primary [animation-delay:150ms]" />
+                            <span className="pulse-soft size-1.5 rounded-full bg-primary [animation-delay:300ms]" />
                         </div>
                     </div>
                 )}
 
                 <div ref={messagesEndRef} />
-
-                {isSending && (
-                    <p className="text-sm text-muted-foreground">
-                        Assistant is typing...
-                    </p>
-                )}
             </div>
 
             {error && <p className="text-sm text-destructive">{error}</p>}
 
-            <form onSubmit={sendMessage} className="flex gap-2">
+            <form
+                onSubmit={sendMessage}
+                className="flex items-end gap-2 rounded-2xl border border-border/80 bg-card p-2 shadow-[0_12px_40px_oklch(0.22_0.025_250_/_0.06)]"
+            >
                 <input
                     value={input}
                     onChange={(event) => setInput(event.target.value)}
@@ -200,13 +207,13 @@ export default function AssistantIndex() {
                     }}
                     placeholder="Ask your assistant..."
                     disabled={isSending}
-                    className="min-w-0 flex-1 rounded-md border bg-background px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ring"
+                    className="min-w-0 flex-1 border-0 bg-transparent px-3 py-3 text-sm outline-none placeholder:text-muted-foreground"
                 />
 
                 <button
                     type="submit"
                     disabled={!input.trim() || isSending}
-                    className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-3 text-sm text-primary-foreground disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-medium text-primary-foreground shadow-[0_8px_20px_oklch(0.52_0.16_38_/_0.18)] hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-50"
                 >
                     <Send className="size-4" />
                     Send
