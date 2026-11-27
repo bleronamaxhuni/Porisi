@@ -138,7 +138,7 @@ function Brand({ light = false }: { light?: boolean }) {
         <a
             href="#top"
             className="group inline-flex items-center gap-2.5 rounded-lg"
-            aria-label="Morrow home"
+            aria-label="Porisi home"
         >
             <span className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl bg-primary text-primary-foreground shadow-sm">
                 <span className="absolute -top-2 -right-1 size-6 rounded-full bg-white/20 blur-sm" />
@@ -149,7 +149,7 @@ function Brand({ light = false }: { light?: boolean }) {
                     light ? 'text-white' : 'text-slate-950'
                 }`}
             >
-                morrow<span className="text-primary">.</span>
+                Porisi<span className="text-primary">.</span>
             </span>
         </a>
     );
@@ -173,7 +173,7 @@ function ProductPreview({
                         </span>
                         <div>
                             <p className="text-xs font-semibold">
-                                Morrow workspace
+                                Porisi workspace
                             </p>
                             <p className="text-[10px] text-slate-500">
                                 Example data · Preview
@@ -595,7 +595,7 @@ export default function Welcome({ contactEmail }: Props) {
                                     A little more flow in every workday.
                                 </h2>
                                 <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base">
-                                    Morrow gives your team a clear view of the
+                                    Porisi gives your team a clear view of the
                                     conversation and the context behind it.
                                 </p>
                             </div>
@@ -664,7 +664,7 @@ export default function Welcome({ contactEmail }: Props) {
                                 </h2>
                                 <p className="mt-5 text-sm leading-7 text-slate-600 sm:text-base">
                                     No more piecing together a customer’s story
-                                    across a dozen tabs. Morrow keeps the useful
+                                    across a dozen tabs. Porisi keeps the useful
                                     details close and helps your team act on
                                     them.
                                 </p>
@@ -736,7 +736,7 @@ export default function Welcome({ contactEmail }: Props) {
                                 </div>
                                 <p className="max-w-sm text-xs leading-5 text-slate-500">
                                     These are fictional examples to show how a
-                                    small team might use Morrow — not real
+                                    small team might use Porisi — not real
                                     customers or measured results.
                                 </p>
                             </div>
@@ -1180,7 +1180,7 @@ export default function Welcome({ contactEmail }: Props) {
                                     {
                                         question:
                                             'Does the AI reply to customers automatically?',
-                                        answer: 'Not in this preview. Morrow helps your team find context and draft a reply, while a person reviews and sends it.',
+                                        answer: 'Not in this preview. Porisi helps your team find context and draft a reply, while a person reviews and sends it.',
                                     },
                                     {
                                         question:
@@ -1248,7 +1248,7 @@ export default function Welcome({ contactEmail }: Props) {
                         </div>
                         <div className="flex flex-col gap-2 pt-5 text-[10px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
                             <span>
-                                © {new Date().getFullYear()} Morrow. All rights
+                                © {new Date().getFullYear()} Porisi. All rights
                                 reserved.
                             </span>
                             <span>

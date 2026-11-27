@@ -89,9 +89,6 @@ export default function AssistantIndex() {
 
             <div className="flex items-center justify-between">
                 <div>
-                    <p className="mb-1 text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-                        Copilot
-                    </p>
                     <h1 className="text-3xl font-semibold tracking-tight">
                         AI Assistant
                     </h1>
